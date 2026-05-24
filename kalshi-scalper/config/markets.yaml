@@ -1,0 +1,134 @@
+# Per-market configuration for the 7 Kalshi 15-minute crypto markets.
+# ticker_series maps to Kalshi's series ticker (e.g. KXBTC).
+# The bot auto-discovers the nearest open 15-minute market for each series at runtime.
+#
+# Sizing / risk fields
+#   allocation_pct   – % of available balance to deploy per active position
+#   max_contracts    – hard cap on open contracts regardless of allocation
+#
+# Signal fields (all prices in Kalshi cents, 0-100)
+#   entry_threshold  – minimum FMV gap (cents) required to open a position
+#   take_profit      – close when mark moves this many cents in our favour
+#   stop_loss        – close when mark moves this many cents against us
+#
+# Momentum filter
+#   roc_max          – skip entry if crypto spot is moving faster than this %/min
+#   roc_window_min   – rolling window (minutes) used to measure ROC
+#
+# FMV model
+#   fmv_threshold    – min |fmv - kalshi_mid| (cents) to generate a signal
+#   vol_window_min   – minutes of spot-price history used to estimate realised vol
+#   crypto_feed      – Binance WebSocket symbol for spot price feed
+
+markets:
+  - ticker_series: KXBTC
+    name: Bitcoin
+    allocation_pct: 20.0
+    max_contracts: 100
+    entry_threshold: 6
+    take_profit: 12
+    stop_loss: 20
+    roc_max: 2.0
+    roc_window_min: 3
+    fmv_threshold: 8
+    vol_window_min: 10
+    enabled: true
+    trade_type: paper       # paper | live
+    trading_mode: auto      # auto | manual
+    crypto_feed: "BTCUSDT"
+
+  - ticker_series: KXETH
+    name: Ethereum
+    allocation_pct: 15.0
+    max_contracts: 100
+    entry_threshold: 6
+    take_profit: 12
+    stop_loss: 20
+    roc_max: 2.5
+    roc_window_min: 3
+    fmv_threshold: 8
+    vol_window_min: 10
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "ETHUSDT"
+
+  - ticker_series: KXSOL
+    name: Solana
+    allocation_pct: 10.0
+    max_contracts: 75
+    entry_threshold: 7
+    take_profit: 14
+    stop_loss: 25
+    roc_max: 3.0
+    roc_window_min: 3
+    fmv_threshold: 10
+    vol_window_min: 8
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "SOLUSDT"
+
+  - ticker_series: KXDOGE
+    name: Dogecoin
+    allocation_pct: 8.0
+    max_contracts: 50
+    entry_threshold: 8
+    take_profit: 16
+    stop_loss: 30
+    roc_max: 4.0
+    roc_window_min: 2
+    fmv_threshold: 12
+    vol_window_min: 6
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "DOGEUSDT"
+
+  - ticker_series: KXXRP
+    name: XRP
+    allocation_pct: 8.0
+    max_contracts: 50
+    entry_threshold: 7
+    take_profit: 14
+    stop_loss: 25
+    roc_max: 3.5
+    roc_window_min: 2
+    fmv_threshold: 10
+    vol_window_min: 6
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "XRPUSDT"
+
+  - ticker_series: KXLINK
+    name: Chainlink
+    allocation_pct: 7.0
+    max_contracts: 40
+    entry_threshold: 7
+    take_profit: 14
+    stop_loss: 25
+    roc_max: 3.5
+    roc_window_min: 2
+    fmv_threshold: 10
+    vol_window_min: 6
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "LINKUSDT"
+
+  - ticker_series: KXMATIC
+    name: Polygon (POL)
+    allocation_pct: 7.0
+    max_contracts: 40
+    entry_threshold: 8
+    take_profit: 16
+    stop_loss: 30
+    roc_max: 4.0
+    roc_window_min: 2
+    fmv_threshold: 12
+    vol_window_min: 6
+    enabled: true
+    trade_type: paper
+    trading_mode: auto
+    crypto_feed: "MATICUSDT"

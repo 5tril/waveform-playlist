@@ -1,0 +1,13 @@
+kalshi:
+  base_url: "https://trading-api.kalshi.com/trade-api/v2"
+  ws_url: "wss://trading-api.kalshi.com/trade-api/ws/v2"
+  demo_base_url: "https://demo-api.kalshi.co/trade-api/v2"
+  demo_ws_url: "wss://demo-api.kalshi.co/trade-api/ws/v2"
+
+# null = respect per-market setting | "paper" = force all paper | "live" = force all live
+global_trade_type: null
+
+log_level: INFO
+ui_refresh_ms: 250
+orderbook_depth: 10   # levels to display in UI
+history_bars: 60      # price history points for ROC calculation
